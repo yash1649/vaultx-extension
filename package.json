@@ -1,0 +1,13 @@
+{
+  "name": "vaultx-extension",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "VaultX browser extension (Chrome, Edge, Brave). Load this folder unpacked; there is no build step.",
+  "scripts": {
+    "test": "node tests/lib.test.mjs && node tests/background.test.mjs && node tests/content.test.mjs && node tests/popup.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>VaultX settings</title><link rel="stylesheet" href="../popup/ui.css"></head>
+<body class="page">
+  <h1>VaultX settings</h1>
+  <p class="muted">Changes are saved with the button at the bottom.</p>
+  <form id="f">
+    <section>
+      <h2>Server</h2>
+      <label>API address <input id="apiUrl" type="url" required placeholder="http://localhost:5000"></label>
+      <label>VaultX web app address <input id="webUrl" type="url" required placeholder="http://localhost:5173"></label>
+      <div class="btns"><button type="button" class="ghost" id="test">Test connection</button><span id="testMsg" class="muted" role="status"></span></div>
+    </section>
+    <section>
+      <h2>Security</h2>
+      <label>Lock automatically after
+        <select id="autoLockMin">
+          <option value="5">5 minutes of inactivity</option><option value="15">15 minutes</option><option value="30">30 minutes</option>
+          <option value="60">1 hour</option><option value="120">2 hours</option><option value="0">Only when the browser closes</option>
+        </select></label>
+      <label class="check"><input id="lockOnSystemLock" type="checkbox"> Lock when the computer locks or sleeps</label>
+      <label>Clear copied passwords from the clipboard
+        <select id="clipboardClearSec"><option value="15">after 15 seconds</option><option value="30">after 30 seconds</option><option value="60">after 1 minute</option><option value="0">never</option></select>
+        <span class="muted">Overwrites the clipboard, even if you copied something else in the meantime.</span></label>
+    </section>
+    <section>
+      <h2>Autofill</h2>
+      <label class="check"><input id="inlineIcons" type="checkbox"> Show the VaultX icon in login fields</label>
+      <label class="check"><input id="savePrompts" type="checkbox"> Offer to save new and changed passwords</label>
+      <label class="check"><input id="autofillOnLoad" type="checkbox"> Fill automatically when a page has exactly one matching login</label>
+      <span class="muted">Automatic fill only happens on HTTPS pages (or localhost) and never submits the form for you. Shortcut: Ctrl+Shift+L (Command+Shift+L on Mac), changeable at chrome://extensions/shortcuts.</span>
+    </section>
+    <section>
+      <h2>Password generator</h2>
+      <label>Default length <input id="genLength" type="number" min="8" max="64"></label>
+      <label class="check"><input id="genSymbols" type="checkbox"> Include symbols</label>
+    </section>
+    <section>
+      <h2>Sites where saving is turned off</h2>
+      <div id="never"></div>
+    </section>
+    <div class="btns"><button class="primary" type="submit">Save settings</button><span id="msg" class="muted" role="status"></span></div>
+  </form>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

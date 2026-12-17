@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import { baseDomain, hostOf, scoreEntry, friendlySite, isSecureUrl } from "../lib/match.js";
+import { generatePassword } from "../lib/generator.js";
+let n = 0; const ok = (m) => console.log(`  ok ${++n}  ${m}`);
+assert.equal(baseDomain("accounts.google.com"), "google.com");
+assert.equal(baseDomain("shop.example.co.uk"), "example.co.uk");
+assert.equal(baseDomain("portal.vjti.ac.in"), "vjti.ac.in");
+assert.equal(baseDomain("localhost"), "localhost");
+assert.equal(baseDomain("192.168.1.5"), "192.168.1.5"); ok("registered-domain extraction");
+assert.equal(hostOf("GitHub.com/login"), "github.com");
+assert.equal(hostOf("https://www.Example.com:8080/x"), "example.com"); ok("hostOf handles bare domains, www and ports");
+assert.equal(scoreEntry({ site: "GitHub", url: "" }, "https://github.com/login"), 3);
+assert.equal(scoreEntry({ site: "x", url: "https://app.acme.io/login" }, "https://app.acme.io/"), 4);
+assert.equal(scoreEntry({ site: "x", url: "https://app.acme.io" }, "https://auth.acme.io/"), 3);
+assert.equal(scoreEntry({ site: "Amazon", url: "" }, "https://www.amazon.in/ap/signin"), 3);
+assert.equal(scoreEntry({ site: "Amazon", url: "" }, "https://pay.amazon.in/x"), 2);
+assert.equal(scoreEntry({ site: "Zomato", url: "" }, "https://www.zomato.com/"), 1);
+assert.equal(scoreEntry({ site: "GitHub", url: "" }, "https://github.com.evil.com/"), 0);
+assert.equal(scoreEntry({ site: "GitHub", url: "" }, "https://notgithub.com/"), 0);
+assert.equal(scoreEntry({ site: "My college portal", url: "" }, "https://college.edu/"), 0); ok("match scoring, incl. look-alike domains");
+assert.equal(friendlySite("accounts.google.com"), "Google"); assert.equal(friendlySite("app.acme.io"), "Acme"); ok("friendly names for new entries");
+assert.ok(isSecureUrl("https://a.com") && isSecureUrl("http://localhost:3000") && !isSecureUrl("http://a.com") && !isSecureUrl("ftp://a.com")); ok("secure URL check");
+const seen = new Set();
+for (let i = 0; i < 200; i++) { const p = generatePassword({ length: 16 }); assert.equal(p.length, 16); assert.ok(/[a-z]/.test(p) && /[A-Z]/.test(p) && /\d/.test(p) && /[^A-Za-z0-9]/.test(p)); seen.add(p); }
+assert.equal(seen.size, 200);
+assert.ok(/^[a-z]+$/.test(generatePassword({ upper: false, digits: false, symbols: false })));
+assert.equal(generatePassword({ length: 500 }).length, 64); assert.equal(generatePassword({ length: 1 }).length, 8); ok("generator: classes, uniqueness, limits");
+console.log(`\nAll ${n} checks passed.`);
